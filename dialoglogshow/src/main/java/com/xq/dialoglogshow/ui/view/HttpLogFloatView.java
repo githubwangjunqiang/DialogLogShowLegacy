@@ -56,8 +56,8 @@ public final class HttpLogFloatView extends FrameLayout {
 
         GradientDrawable bg = new GradientDrawable();
         bg.setShape(GradientDrawable.OVAL);
-        bg.setColor(Color.parseColor("#E61E1E24"));
-        bg.setStroke(dp2px(getContext(), 1.5f), Color.parseColor("#38BDF8"));
+        bg.setColor(Color.parseColor("#E622262C"));
+        bg.setStroke(dp2px(getContext(), 1.5f), Color.parseColor("#7EB2D9"));
         setBackground(bg);
 
         setClickable(true);
@@ -65,7 +65,7 @@ public final class HttpLogFloatView extends FrameLayout {
 
         TextView tv = new TextView(getContext());
         tv.setText("LOG");
-        tv.setTextColor(Color.parseColor("#38BDF8"));
+        tv.setTextColor(Color.parseColor("#7EB2D9"));
         tv.setTextSize(13);
         tv.setTypeface(null, Typeface.BOLD);
         tv.setGravity(Gravity.CENTER);

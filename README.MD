@@ -8,7 +8,7 @@
 
 - **来源项目**：`DialogLogShowManager`
 - **目标宿主**：`TTWMS`（老版本 Android 构建链与依赖环境）
-- **核心目标**：提纯保留最实用的调试能力，严格对齐老宿主的 AGP / Gradle / JDK / AndroidX 版本，彻底移除网络库依赖，由宿主通过纯接口上报日志，SDK 专注异步持久化存储与调试面板展示，产出零冲突、低版本兼容的 `dialoglogshow.aar`。
+- **核心目标**：提纯保留最实用的调试能力，严格对齐老宿主的 AGP / Gradle / JDK / AndroidX 版本，彻底移除网络库依赖，由宿主通过纯接口上报日志，SDK 专注异步持久化存储与调试面板展示，产出零冲突、低版本兼容的 `dialoglogshow-<versionName>.aar`（当前为 `dialoglogshow-2.0.aar`）。
 
 ---
 
@@ -40,7 +40,7 @@
 
 ```text
 DialogLogShowLegacy/
-├── dialoglogshow/   # 核心 Library 模块（包名 com.xq.dialoglogshow，versionName: 6.0-legacy），用于产出 AAR
+├── dialoglogshow/   # 核心 Library 模块（包名 com.xq.dialoglogshow，versionName: 2.0），用于产出 AAR
 └── app/             # 真机演示与回归验证 Demo（包名 com.xq.dialoglogshow.legacy.demo）
 ```
 
@@ -75,7 +75,7 @@ DialogLogShowLegacy/
 打包产物路径：
 
 ```text
-dialoglogshow/build/outputs/aar/dialoglogshow.aar
+dialoglogshow/build/outputs/aar/dialoglogshow-2.0.aar
 ```
 
 > 说明：AAR 已自动打包 `consumer-rules.pro` 混淆规则，宿主无需额外手动配置。
@@ -93,7 +93,7 @@ dialoglogshow/build/outputs/aar/dialoglogshow.aar
 
 ### 6.2 引入 AAR（适配 AGP 3.5.4 `flatDir` 方式）
 
-将 `dialoglogshow.aar` 放入宿主模块的 `libs/` 目录，确认模块 `build.gradle` 已配置 `flatDir` 并通过 `name + ext` 方式引入（AGP 3.5.4 下不要用 `files('libs/dialoglogshow.aar')`）：
+将 `dialoglogshow-2.0.aar` 放入宿主模块的 `libs/` 目录，确认模块 `build.gradle` 已配置 `flatDir` 并通过 `name + ext` 方式引入（AGP 3.5.4 下不要用 `files('libs/dialoglogshow-2.0.aar')`）：
 
 ```groovy
 repositories {
@@ -103,7 +103,7 @@ repositories {
 }
 
 dependencies {
-    implementation(name: 'dialoglogshow', ext: 'aar')
+    implementation(name: 'dialoglogshow-2.0', ext: 'aar')
 }
 ```
 
@@ -196,7 +196,7 @@ ShowLog.registerCustomPanel("业务环境", new CustomPanelProvider() {
 ## 7. 接入常见问题排查
 
 1. **Gradle 报错 `Direct local .aar file dependencies are not supported`**
-   - AGP 3.5.4 不支持 `implementation files('libs/dialoglogshow.aar')`，请改用 `flatDir` + `implementation(name: 'dialoglogshow', ext: 'aar')`。
+   - AGP 3.5.4 不支持 `implementation files('libs/dialoglogshow-2.0.aar')`，请改用 `flatDir` + `implementation(name: 'dialoglogshow-2.0', ext: 'aar')`。
 2. **启动后看不到右下角 `LOG` 悬浮球**
    - 检查 `ShowLog.init()` 是否在首个 Activity `onResume` 之前调用；
    - 检查 `ShowLogConfig` 中 `enabled` 与 `showFloatingView` 是否均为 `true`；

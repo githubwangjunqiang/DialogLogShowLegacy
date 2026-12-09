@@ -175,7 +175,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="monospace"
-                android:lineSpacingExtra="@dimen/dp_2"
+                android:lineSpacingExtra="@dimen/dp_4"
                 android:textColor="@color/showlog_text_primary"
                 android:textIsSelectable="true"
                 android:textSize="@dimen/sp_12" />

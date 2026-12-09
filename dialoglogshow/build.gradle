@@ -7,8 +7,8 @@ android {
     defaultConfig {
         minSdkVersion 19
         targetSdkVersion 26
-        versionCode 1
-        versionName "6.0-legacy"
+        versionCode 2
+        versionName "2.0"
 
         consumerProguardFiles 'consumer-rules.pro'
     }
@@ -29,7 +29,7 @@ android {
     libraryVariants.all { variant ->
         variant.outputs.all { output ->
             if (variant.buildType.name == 'release') {
-                outputFileName = "dialoglogshow.aar"
+                outputFileName = "dialoglogshow-${android.defaultConfig.versionName}.aar"
             }
         }
     }

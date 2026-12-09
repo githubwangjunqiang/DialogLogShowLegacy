@@ -1,22 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="showlog_bg_primary">#121214</color>
-    <color name="showlog_bg_surface">#1A1A1E</color>
-    <color name="showlog_bg_card">#222228</color>
-    <color name="showlog_bg_card_pressed">#2E2E36</color>
-    <color name="showlog_bg_card_stroke">#33333D</color>
-    <color name="showlog_bg_pill">#2C2C36</color>
-    <color name="showlog_bg_pill_selected">#3B82F6</color>
-    <color name="showlog_ripple_highlight">#26FFFFFF</color>
-    <color name="showlog_text_primary">#F4F4F5</color>
-    <color name="showlog_text_secondary">#A1A1AA</color>
-    <color name="showlog_text_tertiary">#71717A</color>
-    <color name="showlog_text_method">#38BDF8</color>
-    <color name="showlog_status_2xx">#22C55E</color>
-    <color name="showlog_status_3xx">#3B82F6</color>
-    <color name="showlog_status_4xx">#F59E0B</color>
-    <color name="showlog_status_5xx">#EF4444</color>
-    <color name="showlog_status_error">#DC2626</color>
-    <color name="showlog_action_btn">#0EA5E9</color>
-    <color name="showlog_text_on_accent">#0F172A</color>
+    <!-- 护眼深色背景层级：柔化深石板炭灰，消除纯黑底眩光 -->
+    <color name="showlog_bg_primary">#1B1E23</color>
+    <color name="showlog_bg_surface">#22262C</color>
+    <color name="showlog_bg_card">#272C33</color>
+    <color name="showlog_bg_card_pressed">#313740</color>
+    <color name="showlog_bg_card_stroke">#373E47</color>
+    <color name="showlog_bg_pill">#2E343D</color>
+    <color name="showlog_bg_pill_selected">#5E81AC</color>
+    <color name="showlog_ripple_highlight">#1AFFFFFF</color>
+
+    <!-- 护眼文案层级：柔和浅灰白替代纯白，久看大段日志不刺眼 -->
+    <color name="showlog_text_primary">#D5DAE0</color>
+    <color name="showlog_text_secondary">#9AA3AE</color>
+    <color name="showlog_text_tertiary">#76808C</color>
+
+    <!-- 护眼语义色：去荧光低饱和，保持清晰辨识度 -->
+    <color name="showlog_text_method">#7EB2D9</color>
+    <color name="showlog_status_2xx">#72B88A</color>
+    <color name="showlog_status_3xx">#769FCD</color>
+    <color name="showlog_status_4xx">#D9A86C</color>
+    <color name="showlog_status_5xx">#D97C7C</color>
+    <color name="showlog_status_error">#C96B6B</color>
+    <color name="showlog_action_btn">#7AA2C7</color>
+    <color name="showlog_text_on_accent">#161B22</color>
 </resources>

@@ -69,6 +69,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/dp_4"
+        android:lineSpacingExtra="@dimen/dp_2"
         android:textColor="@color/showlog_text_primary"
         android:textSize="@dimen/sp_12"
         tools:text="https://api.example.com/api/v1/user/login?redirect=%2Fdashboard%3Ftab%3Dorders" />
