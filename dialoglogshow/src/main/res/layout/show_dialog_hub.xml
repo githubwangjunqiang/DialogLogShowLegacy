@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root_hub"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- 弹框主卡片：顶部留出 36dp 给挂钩按钮 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/dp_36"
+        android:background="@drawable/bg_showlog_dialog"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/dp_12"
+        android:paddingTop="@dimen/dp_12"
+        android:paddingEnd="@dimen/dp_12"
+        android:paddingBottom="@dimen/dp_8">
+
+        <!-- 一级 Tab 与内容面板共用同一块区域，选中 Tab 的底边直接开口接入下方内容面板 -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <com.xq.dialoglogshow.ui.view.ShowLogHubTabPanelBackground
+                android:id="@+id/v_tab_panel_background"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no" />
+
+            <!-- 内容面板：使用原生 FrameLayout 替代 ViewPager2，零额外 AndroidX 依赖 -->
+            <FrameLayout
+                android:id="@+id/container_hub_pages"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="@dimen/dp_36"
+                android:background="@null"
+                android:padding="@dimen/dp_8" />
+
+            <HorizontalScrollView
+                android:id="@+id/scroll_hub_tab_bar"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dp_37"
+                android:fillViewport="false"
+                android:overScrollMode="never"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/layout_hub_tab_bar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tab_hub_network"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:minWidth="@dimen/dp_60"
+                        android:paddingStart="@dimen/dp_12"
+                        android:paddingEnd="@dimen/dp_12"
+                        android:text="@string/showlog_hub_tab_network"
+                        android:textColor="@color/showlog_action_btn"
+                        android:textSize="@dimen/sp_13"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tab_hub_custom"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:minWidth="@dimen/dp_60"
+                        android:paddingStart="@dimen/dp_12"
+                        android:paddingEnd="@dimen/dp_12"
+                        android:text="@string/showlog_hub_tab_custom"
+                        android:textColor="@color/showlog_text_secondary"
+                        android:textSize="@dimen/sp_13" />
+                </LinearLayout>
+            </HorizontalScrollView>
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- 挂钩关闭按钮：背景与矢量图标由 ShowLogHubDialog 通过 AppCompatResources 安全设置 -->
+    <FrameLayout
+        android:id="@+id/btn_close_hub_container"
+        android:layout_width="@dimen/dp_48"
+        android:layout_height="@dimen/dp_37"
+        android:layout_gravity="top|end"
+        android:layout_marginEnd="@dimen/dp_16"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="@drawable/bg_showlog_press_feedback">
+
+        <ImageView
+            android:id="@+id/btn_close_hub"
+            android:layout_width="@dimen/dp_20"
+            android:layout_height="@dimen/dp_20"
+            android:layout_gravity="center"
+            android:contentDescription="@string/show_sdk_close" />
+    </FrameLayout>
+
+</FrameLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 兼容 AGP 3.5.4 + minSdk 19 矢量 PNG 栅格化：宽高与颜色必须为字面量。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#A1A1AA"
+        android:pathData="M9,6 L18,12 L9,18 Z" />
+</vector>

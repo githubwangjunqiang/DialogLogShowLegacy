@@ -1,0 +1,3 @@
+rootProject.name = "DialogLogShowLegacy"
+include ':app'
+include ':dialoglogshow'

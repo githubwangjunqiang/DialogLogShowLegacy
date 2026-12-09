@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="show_sdk_close">关闭</string>
+
+    <string name="showlog_date_today">📅 %1$s (今天) ▾</string>
+    <string name="showlog_date_selected">📅 %1$s ▾</string>
+    <string name="showlog_prev_day">前一天</string>
+    <string name="showlog_next_day">后一天</string>
+    <string name="showlog_sort_desc">时间倒序</string>
+    <string name="showlog_sort_asc">时间正序</string>
+    <string name="showlog_search_hint">搜索 URL / Path / Host / 状态码 / 错误信息</string>
+    <string name="showlog_filter_all_count">全部 (%1$d)</string>
+    <string name="showlog_filter_success_count">成功 (%1$d)</string>
+    <string name="showlog_filter_failure_count">失败/异常 (%1$d)</string>
+    <string name="showlog_success">成功</string>
+    <string name="showlog_failure">失败</string>
+    <string name="showlog_path_root">/</string>
+    <string name="showlog_empty_tip">暂无网络日志记录</string>
+    <string name="showlog_empty_filter_tip">当前筛选条件下没有网络日志</string>
+    <string name="showlog_group_calls">%1$d 次调用</string>
+    <string name="showlog_group_latest">最新: %1$d (%2$d ms)</string>
+    <string name="showlog_tab_overview">概览</string>
+    <string name="showlog_tab_request">请求</string>
+    <string name="showlog_tab_response">响应</string>
+    <string name="showlog_tab_error">异常</string>
+    <string name="showlog_copy_curl">复制 cURL</string>
+    <string name="showlog_copy_url">复制 URL</string>
+    <string name="showlog_copy_body">复制 Body</string>
+    <string name="showlog_copied_toast">已成功复制到剪贴板</string>
+    <string name="showlog_clear_dialog_title">清理网络日志</string>
+    <string name="showlog_clear_dialog_msg">请选择需要清理的日志数据范围：</string>
+    <string name="showlog_clear_scope_today">仅清理当前选中日期 (%1$s)</string>
+    <string name="showlog_clear_scope_all">清空全部历史网络日志 (所有日期)</string>
+    <string name="showlog_cancel">取消</string>
+    <string name="showlog_view_flat_short">📋 列表</string>
+    <string name="showlog_group">🗂 分组</string>
+    <string name="showlog_search">搜索</string>
+    <string name="showlog_search_network_log">搜索网络日志</string>
+    <string name="showlog_search_keyword">🔍 %1$s</string>
+    <string name="showlog_confirm">确定</string>
+    <string name="showlog_clear">清除</string>
+    <string name="showlog_clear_logs">🗑️ 清理</string>
+
+    <string name="showlog_hub_tab_network">🌐 网络日志</string>
+    <string name="showlog_hub_tab_custom">🧩 自定义扩展</string>
+    <string name="showlog_custom_empty_title">欢迎使用自定义扩展面板</string>
+    <string name="showlog_custom_empty_desc">当前尚未注册业务自定义扩展面板。开发者可通过 ShowLog.registerCustomPanel(\"业务调试\", provider) 注入业务调试工具。\n\nSDK 会向 CustomPanelProvider 回调承载父布局与弹框对象：业务方可自由填充 UI、绑定业务逻辑，并在需要时调用 dialog.dismiss() 关闭弹框。</string>
+    <string name="showlog_custom_panel_load_error">自定义扩展面板加载异常：\n%1$s</string>
+</resources>

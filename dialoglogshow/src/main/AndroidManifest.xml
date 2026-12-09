@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.xq.dialoglogshow">
+
+    <!-- 仅保留最基础的权限声明；无前台服务、无 FileProvider、无 <queries>，零 Manifest 合并冲突。 -->
+</manifest>

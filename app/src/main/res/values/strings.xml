@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShowLog Legacy Demo</string>
+    <string name="demo_title">ShowLog Legacy 真机验证台</string>
+    <string name="demo_subtitle">Gradle 5.4.1 / AGP 3.5.4 / JDK 8 / compileSdk 29 / minSdk 19 / 零网络库依赖</string>
+    <string name="btn_manual_success">1. report() 上报成功日志（含脱敏 Header）</string>
+    <string name="btn_manual_fail">2. report() 上报业务失败日志</string>
+    <string name="btn_open_network">3. 打开网络日志控制台</string>
+    <string name="btn_open_custom">4. 打开自定义扩展面板</string>
+    <string name="btn_toggle_enable">5. 切换 ShowLog 启用/关闭</string>
+</resources>

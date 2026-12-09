@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 保留 32dp 触控区域，只将可视轨道上下内缩，避免胶囊显得过厚。 -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetTop="@dimen/dp_4"
+    android:insetBottom="@dimen/dp_4">
+
+    <shape android:shape="rectangle">
+        <corners android:radius="@dimen/dp_12" />
+        <solid android:color="@color/showlog_bg_surface" />
+        <stroke
+            android:width="@dimen/dp_1"
+            android:color="@color/showlog_bg_card_stroke" />
+    </shape>
+</inset>
