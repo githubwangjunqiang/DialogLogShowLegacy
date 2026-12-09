@@ -8,7 +8,7 @@
 
 - **来源项目**：`DialogLogShowManager`
 - **目标宿主**：`TTWMS`（老版本 Android 构建链与依赖环境）
-- **核心目标**：提纯保留最实用的调试能力，严格对齐老宿主的 AGP / Gradle / JDK / AndroidX 版本，彻底移除网络库依赖，由宿主通过纯接口上报日志，SDK 专注异步持久化存储与调试面板展示，产出零冲突、低版本兼容的 `dialoglogshow-release.aar`。
+- **核心目标**：提纯保留最实用的调试能力，严格对齐老宿主的 AGP / Gradle / JDK / AndroidX 版本，彻底移除网络库依赖，由宿主通过纯接口上报日志，SDK 专注异步持久化存储与调试面板展示，产出零冲突、低版本兼容的 `dialoglogshow.aar`。
 
 ---
 
@@ -75,7 +75,7 @@ DialogLogShowLegacy/
 打包产物路径：
 
 ```text
-dialoglogshow/build/outputs/aar/dialoglogshow-release.aar
+dialoglogshow/build/outputs/aar/dialoglogshow.aar
 ```
 
 > 说明：AAR 已自动打包 `consumer-rules.pro` 混淆规则，宿主无需额外手动配置。
@@ -84,41 +84,59 @@ dialoglogshow/build/outputs/aar/dialoglogshow-release.aar
 
 ## 6. 宿主项目（TTWMS）接入指引
 
-### 6.1 引入 AAR
+### 6.1 前置依赖确认
 
-将 `dialoglogshow-release.aar` 放入宿主模块的 `libs/` 目录，并在模块 `build.gradle` 中添加依赖：
+本地 AAR 不会自动传递第三方依赖，请确认宿主已包含以下基础库（`TTWMS` 已内置）：
+
+- `androidx.appcompat:appcompat`（≥ `1.1.0`）
+- `androidx.recyclerview:recyclerview`（≥ `1.0.0`）
+
+### 6.2 引入 AAR（适配 AGP 3.5.4 `flatDir` 方式）
+
+将 `dialoglogshow.aar` 放入宿主模块的 `libs/` 目录，确认模块 `build.gradle` 已配置 `flatDir` 并通过 `name + ext` 方式引入（AGP 3.5.4 下不要用 `files('libs/dialoglogshow.aar')`）：
 
 ```groovy
+repositories {
+    flatDir {
+        dirs 'libs'
+    }
+}
+
 dependencies {
-    implementation files('libs/dialoglogshow-release.aar')
+    implementation(name: 'dialoglogshow', ext: 'aar')
 }
 ```
 
-### 6.2 初始化（Application / Tinker HotFixApplicationLike）
+### 6.3 初始化（Application / Tinker HotFixApplicationLike）
+
+在 `Application.onCreate()` 或 Tinker `HotFixApplicationLike.onCreate()` 的**主进程**中尽早调用（建议早于首个 Activity 启动，确保首屏即可自动挂载悬浮球）：
 
 ```java
 ShowLogConfig config = new ShowLogConfig.Builder()
-        .enabled(BuildConfig.DEBUG)     // 生产环境可关闭
+        .enabled(BuildConfig.DEBUG)     // 生产环境可关闭；也可配合内部隐藏开关运行期调用 ShowLog.setEnabled(true)
         .showFloatingView(true)         // 是否显示免权限悬浮球
-        .maxDatabaseLogLimit(5000)      // SQLite 日志保留上限（100 ~ 50000）
-        .maxBodyBytes(256 * 1024)       // 单条报文读取上限（默认 256KB）
-        .addRedactHeader("X-Auth-Key")  // 可选：追加脱敏请求头
+        .maxDatabaseLogLimit(5000)      // SQLite 日志保留上限（自动钳制在 100 ~ 50000）
+        .maxBodyBytes(256 * 1024)       // 单条报文存储上限（默认 256KB，超长按 UTF-8 边界安全截断）
+        .addRedactHeader("X-Auth-Key")  // 可选：追加脱敏请求头（默认已脱敏 Authorization/Cookie/Set-Cookie/token/access_token）
         .build();
 
-ShowLog.init(application, config);
+// Tinker 项目直接传入 getApplication()
+ShowLog.init(getApplication(), config);
 ```
 
-### 6.3 接入网络日志上报
+### 6.4 接入网络日志上报
 
-在宿主网络层请求完成或异常回调中，实现 `HttpLogPayload` 并调用 `ShowLog.report(payload)`（或使用 `HttpLogRecord.Builder` 构造后调用 `ShowLog.report(record)`）：
+**方式一：实现 `HttpLogPayload` 强契约接口（推荐，适用于标准 JSON 接口）**
+
+在宿主网络层请求成功或异常回调中调用 `ShowLog.report(payload)`，SDK 会自动完成敏感 Header 脱敏、超长报文安全截断、异步入库与实时刷新列表：
 
 ```java
 ShowLog.report(new HttpLogPayload() {
     @NonNull @Override public String getUrl() { return url; }
     @NonNull @Override public String getMethod() { return method; }
-    @Override public int getHttpCode() { return httpCode; }
+    @Override public int getHttpCode() { return httpCode; }       // 网络异常未收到响应传 -1
     @NonNull @Override public String getMessage() { return message; }
-    @Override public boolean isSuccess() { return isSuccess; }
+    @Override public boolean isSuccess() { return isSuccess; }    // 控制台红绿状态与成功/失败筛选金标准
     @Override public long getDurationMs() { return durationMs; }
     @Nullable @Override public Map<String, String> getRequestHeaders() { return reqHeaders; }
     @Nullable @Override public Map<String, String> getResponseHeaders() { return respHeaders; }
@@ -128,13 +146,62 @@ ShowLog.report(new HttpLogPayload() {
 });
 ```
 
-### 6.4 可选扩展配置
+**方式二：使用 `HttpLogRecord.Builder` 直接上报（适用于非 `JSONObject` 报文，如数组/纯文本）**
 
-- **注册自定义扩展面板**：`ShowLog.registerCustomPanel("业务环境", provider)`
-- **代码主动呼出面板**：
-  - `ShowLog.show(activity)`：打开调试中枢（记忆上次 Tab）
-  - `ShowLog.showNetworkLogs(activity)` / `ShowLog.showConsole(activity)`：直接打开网络日志 Tab
-  - `ShowLog.showCustomPanel(activity)`：直接打开自定义扩展 Tab
-- **动态开关**：`ShowLog.setEnabled(boolean)`
+```java
+HttpLogRecord record = new HttpLogRecord.Builder()
+        .url(url)
+        .host(host)
+        .path(path)
+        .method("POST")
+        .httpCode(200)
+        .success(true)
+        .message("OK")
+        .requestBody(rawRequestText)
+        .responseBody(rawResponseText)
+        .durationMs(durationMs)
+        .build();
+ShowLog.report(record);
+```
+
+> 注意：直接通过 `HttpLogRecord.Builder` 上报时不会自动走 `redactHeaders` 脱敏，若包含敏感 Header 请在构造前自行脱敏。
+
+### 6.5 注册自定义扩展面板（可选）
+
+```java
+ShowLog.registerCustomPanel("业务环境", new CustomPanelProvider() {
+    @Override
+    public void onCreateView(@NonNull ViewGroup parent, @NonNull final Dialog dialog) {
+        // 向 parent 添加自定义调试 View；需要时可调用 dialog.dismiss() 关闭调试弹框
+    }
+
+    @Override
+    public void onDestroyView() {
+        // 弹框关闭或面板销毁时释放监听器、定时器或未完成请求
+    }
+});
+```
+
+### 6.6 主动呼出面板与运行期开关
+
+- `ShowLog.show(activity)`：打开调试中枢（记忆上次 Tab）
+- `ShowLog.showNetworkLogs(activity)` / `ShowLog.showConsole(activity)`：直接打开网络日志 Tab
+- `ShowLog.showCustomPanel(activity)`：直接打开自定义扩展 Tab
+- `ShowLog.setEnabled(boolean)`：运行期动态启用/关闭（关闭后上报静默返回且立即隐藏悬浮球）
 
 完整调用示例见 `app/src/main/java/com/xq/dialoglogshow/legacy/demo/DemoApplication.java` 与 `MainActivity.java`。
+
+---
+
+## 7. 接入常见问题排查
+
+1. **Gradle 报错 `Direct local .aar file dependencies are not supported`**
+   - AGP 3.5.4 不支持 `implementation files('libs/dialoglogshow.aar')`，请改用 `flatDir` + `implementation(name: 'dialoglogshow', ext: 'aar')`。
+2. **启动后看不到右下角 `LOG` 悬浮球**
+   - 检查 `ShowLog.init()` 是否在首个 Activity `onResume` 之前调用；
+   - 检查 `ShowLogConfig` 中 `enabled` 与 `showFloatingView` 是否均为 `true`；
+   - 悬浮球自动挂载到 `Activity` 的 `DecorView`，无需申请 `SYSTEM_ALERT_WINDOW` 权限。
+3. **Release 混淆包功能异常**
+   - AAR 已内置 `proguard.txt`（`-keep class com.xq.dialoglogshow.** { *; }`），宿主开启 ProGuard/R8 时会自动合并生效；若宿主手动禁用了消费者混淆合并，请手动追加上述 `-keep` 规则。
+4. **重复调用 `ShowLog.init()`**
+   - 不会重复注册 `ActivityLifecycleCallbacks`，且会自动刷新 `ShowLogConfig`（包括 `maxDatabaseLogLimit`、`maxBodyBytes`、`redactHeaders` 与开关状态）。
